@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glamour Studio - Where Beauty Meets Perfection</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* Global Resets */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      width: 100%;
+      max-width: 100vw;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      scroll-behavior: smooth;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* CSS Variables */
+    :root {
+      --primary: #d4a0c0;
+      --secondary: #1a0a1a;
+      --accent: #9b59b6;
+      --bg: #0d0d0d;
+      --card-bg: #1a1a1a;
+      --text: #ffffff;
+      --subtext: #cccccc;
+      --gold: #c8a951;
+      
+      --font-heading: 'Cormorant Garamond', serif;
+      --font-body: 'Poppins', sans-serif;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+    }
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      text-align: center;
+      margin-bottom: 2rem;
+      color: var(--text);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Utility Classes */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section-padding {
+      padding: clamp(4rem, 8vw, 6rem) 0;
+    }
+
+    .pink-gradient-text {
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      font-family: var(--font-body);
+      font-size: clamp(0.9rem, 1.5vw, 1rem);
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      box-shadow: 0 5px 15px rgba(155, 89, 182, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+    
+    .btn-outline:hover {
+      background: var(--primary);
+      color: var(--bg);
+      transform: translateY(-2px);
+    }
+
+    /* SECTION 1 - Top Demo Banner */
+    .demo-banner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 44px;
+      background: linear-gradient(90deg, #9b59b6, #d4a0c0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 0 20px;
+    }
+    
+    .demo-banner p {
+      color: white;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: center;
+    }
+    
+    .demo-banner a {
+      text-decoration: underline;
+      font-weight: 600;
+    }
+    
+    /* SECTION 2 - Navbar */
+    .navbar {
+      position: fixed;
+      top: 44px;
+      left: 0;
+      width: 100%;
+      padding: 1.2rem 0;
+      z-index: 999;
+      transition: all 0.3s ease;
+      background: rgba(13, 13, 13, 0.98);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    
+    .navbar.scrolled {
+      padding: 0.8rem 0;
+    }
+    
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      font-family: var(--font-heading);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    
+    .nav-links a {
+      font-size: clamp(0.9rem, 1.5vw, 1rem);
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+    
+    .nav-book-btn {
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+      color: white;
+      border-radius: 25px;
+      padding: 10px 24px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-book-btn:hover {
+      box-shadow: 0 0 15px rgba(212, 160, 192, 0.5);
+      transform: translateY(-2px);
+    }
+    
+    .mobile-menu-btn {
+      display: none;
+      font-size: 1.5rem;
+      color: white;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Mobile Menu Overlay */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: rgba(13, 13, 13, 0.98);
+      z-index: 1001;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      transform: translateX(100%);
+      transition: transform 0.4s ease;
+    }
+    
+    .mobile-menu.active {
+      transform: translateX(0);
+    }
+    
+    .mobile-menu a {
+      font-size: 1.5rem;
+      font-family: var(--font-heading);
+      color: white;
+      transition: color 0.3s ease;
+    }
+    
+    .mobile-menu a:hover {
+      color: var(--primary);
+    }
+    
+    .close-mobile-menu {
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+      font-size: 2rem;
+      color: white;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* SECTION 3 - Hero */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a0a1a 0%, #2d1a2d 50%, #1a0a1a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 160px;
+      padding-bottom: 120px;
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 0 20px;
+    }
+    
+    .hero-badge {
+      display: inline-block;
+      padding: 8px 20px;
+      border: 1px solid var(--primary);
+      border-radius: 30px;
+      color: var(--primary);
+      font-size: clamp(0.8rem, 2vw, 1rem);
+      margin-bottom: 1.5rem;
+      background: rgba(212, 160, 192, 0.1);
+    }
+    
+    .hero h1 {
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--subtext);
+      margin-bottom: 2.5rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+    
+    .scroll-arrow {
+      position: absolute;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.5rem;
+      color: var(--primary);
+      animation: bounce 2s infinite;
+    }
+
+    /* Floating Petals Animation */
+    .petals-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      z-index: 900;
+      pointer-events: none;
+    }
+    
+    .petal {
+      position: absolute;
+      background: var(--primary);
+      border-radius: 50% 0 50% 50%;
+      opacity: 0.3;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.5; }
+      90% { opacity: 0.5; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+      40% { transform: translateY(-20px) translateX(-50%); }
+      60% { transform: translateY(-10px) translateX(-50%); }
+    }
+
+    /* SECTION 4 - Stats */
+    .stats-section {
+      margin-top: -50px;
+      position: relative;
+      z-index: 10;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    
+    .stat-item {
+      text-align: center;
+    }
+    
+    .stat-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .stat-number {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-family: var(--font-heading);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    
+    .stat-label {
+      color: var(--subtext);
+      font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+    }
+
+    /* SECTION 5 - Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    
+    .service-card {
+      background: var(--card-bg);
+      padding: 2.5rem 2rem;
+      border-radius: 15px;
+      text-align: center;
+      transition: all 0.3s ease;
+      border-top: 3px solid transparent;
+    }
+    
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(212, 160, 192, 0.1);
+      border-top-color: var(--primary);
+    }
+    
+    .service-icon {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .service-card p {
+      color: var(--subtext);
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+      min-height: 44px;
+    }
+    
+    .service-price {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* SECTION 6 - About */
+    .about-section {
+      background: var(--card-bg);
+    }
+    
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    
+    .about-label {
+      color: var(--primary);
+      font-weight: 500;
+      letter-spacing: 2px;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    
+    .about-content h2 {
+      text-align: left;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      margin-bottom: 1.5rem;
+    }
+    
+    .about-content p {
+      color: var(--subtext);
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+    }
+    
+    .feature-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    
+    .feature-card {
+      background: var(--bg);
+      padding: 1.5rem;
+      border-radius: 10px;
+      border-left: 4px solid var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: transform 0.3s ease;
+    }
+    
+    .feature-card:hover {
+      transform: translateX(10px);
+    }
+    
+    .feature-icon {
+      font-size: 2rem;
+    }
+    
+    .feature-text h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+    }
+    
+    .feature-text p {
+      color: var(--subtext);
+      font-size: 0.9rem;
+    }
+
+    /* SECTION 7 - Stylists */
+    .stylists-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    
+    .stylist-card {
+      background: var(--card-bg);
+      padding: 2.5rem;
+      border-radius: 15px;
+      text-align: center;
+      border: 1px solid rgba(212, 160, 192, 0.2);
+      transition: all 0.3s ease;
+    }
+    
+    .stylist-card:hover {
+      box-shadow: 0 0 20px rgba(212, 160, 192, 0.2);
+    }
+    
+    .stylist-avatar {
+      font-size: 5rem;
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, var(--secondary), var(--card-bg));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      border: 2px solid var(--primary);
+    }
+    
+    .stylist-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .stylist-role {
+      color: var(--primary);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    
+    .stylist-exp {
+      display: inline-block;
+      background: rgba(255,255,255,0.05);
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      color: var(--subtext);
+      margin-bottom: 1rem;
+    }
+    
+    .stylist-specialty {
+      font-size: 0.9rem;
+    }
+
+    /* SECTION 8 - Pricing */
+    .pricing-section {
+      background: var(--card-bg);
+    }
+    
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      align-items: center;
+    }
+    
+    .pricing-card {
+      background: var(--bg);
+      padding: 3rem 2rem;
+      border-radius: 15px;
+      text-align: center;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: transform 0.3s ease;
+    }
+    
+    .pricing-card.popular {
+      border: 2px solid var(--primary);
+      box-shadow: 0 0 20px rgba(212, 160, 192, 0.15);
+      transform: scale(1.05);
+      background: var(--card-bg);
+    }
+    
+    .popular-badge {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    
+    .pricing-title {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+    
+    .pricing-price {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 2rem;
+    }
+    
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 2.5rem;
+      text-align: left;
+    }
+    
+    .pricing-features li {
+      margin-bottom: 1rem;
+      color: var(--subtext);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .pricing-features li i.fa-check {
+      color: var(--primary);
+    }
+    
+    .pricing-features li i.fa-xmark {
+      color: #555;
+    }
+    
+    .pricing-card .btn {
+      width: 100%;
+    }
+
+    /* SECTION 9 - Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    
+    .gallery-item {
+      height: 300px;
+      border-radius: 15px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .gallery-item:nth-child(1) { background: linear-gradient(45deg, #2a0845, #6441A5); }
+    .gallery-item:nth-child(2) { background: linear-gradient(45deg, #1f0515, #d4a0c0); }
+    .gallery-item:nth-child(3) { background: linear-gradient(45deg, #1a0a1a, #9b59b6); }
+    .gallery-item:nth-child(4) { background: linear-gradient(45deg, #2d1a2d, #ff9a9e); }
+    .gallery-item:nth-child(5) { background: linear-gradient(45deg, #0d0d0d, #a18cd1); }
+    .gallery-item:nth-child(6) { background: linear-gradient(45deg, #1a1a1a, #c8a951); }
+
+    .gallery-emoji {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      z-index: 2;
+    }
+
+    .gallery-text {
+      font-size: 1rem;
+      color: white;
+      text-align: center;
+      padding: 0 1rem;
+      z-index: 2;
+      font-weight: 500;
+    }
+
+    .gallery-label {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(5px);
+      padding: 8px 15px;
+      border-radius: 5px;
+      font-weight: 500;
+      z-index: 2;
+    }
+    
+    .gallery-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(13, 13, 13, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 3;
+    }
+    
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+    
+    .gallery-overlay span {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      color: white;
+      transform: translateY(20px);
+      transition: transform 0.3s ease;
+    }
+    
+    .gallery-item:hover .gallery-overlay span {
+      transform: translateY(0);
+    }
+
+    /* SECTION 10 - Testimonials */
+    .testimonials-section {
+      background: var(--card-bg);
+      overflow: hidden;
+    }
+    
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    
+    .testimonial-card {
+      background: var(--bg);
+      padding: 2rem;
+      border-radius: 15px;
+    }
+    
+    .stars {
+      color: var(--gold);
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+    
+    .testimonial-text {
+      font-style: italic;
+      color: var(--subtext);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+    
+    .testimonial-author {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* SECTION 11 - Booking */
+    .booking-section {
+      border-top: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+    
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    
+    .info-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    
+    .info-icon {
+      font-size: 1.5rem;
+      color: var(--primary);
+      background: rgba(212, 160, 192, 0.1);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    
+    .info-text h4 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .info-text p {
+      color: var(--subtext);
+      line-height: 1.5;
+    }
+    
+    .booking-form {
+      background: var(--card-bg);
+      padding: 2.5rem;
+      border-radius: 15px;
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-control {
+      width: 100%;
+      background: #2a2a2a;
+      border: 1px solid #333;
+      color: white;
+      border-radius: 8px;
+      padding: 14px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+    
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    
+    textarea.form-control {
+      resize: vertical;
+      min-height: 100px;
+    }
+    
+    .booking-form .btn {
+      width: 100%;
+      padding: 16px;
+      font-size: 1.1rem;
+    }
+
+    /* SECTION 12 - Footer */
+    .footer {
+      background: var(--secondary);
+      padding: 4rem 0 0;
+    }
+    
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    
+    .footer-logo {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: block;
+    }
+    
+    .footer-desc {
+      color: var(--subtext);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+      max-width: 300px;
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+    
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      transition: all 0.3s ease;
+    }
+    
+    .social-links a:hover {
+      background: var(--primary);
+      transform: translateY(-3px);
+    }
+    
+    .footer-col h4 {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      font-family: var(--font-heading);
+    }
+    
+    .footer-links {
+      list-style: none;
+    }
+    
+    .footer-links li {
+      margin-bottom: 0.8rem;
+    }
+    
+    .footer-links a {
+      color: var(--subtext);
+      transition: color 0.3s ease;
+    }
+    
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      padding: 1.5rem 0;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      color: var(--subtext);
+      font-size: 0.9rem;
+    }
+    
+    .footer-bottom a {
+      color: var(--primary);
+    }
+
+    /* Fade-up Animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-book-btn { display: none; }
+      .mobile-menu-btn { display: block; }
+      
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .stylists-grid { grid-template-columns: 1fr; }
+      
+      .pricing-grid { grid-template-columns: 1fr; }
+      .pricing-card.popular { transform: none; }
+      
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      
+      /* Testimonial auto carousel logic for mobile */
+      .testimonials-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 1rem;
+        padding-bottom: 1rem;
+        scrollbar-width: none; /* Firefox */
+      }
+      
+      .testimonials-grid::-webkit-scrollbar { display: none; } /* Chrome */
+      
+      .testimonial-card {
+        min-width: 100%;
+        scroll-snap-align: start;
+      }
+      
+      .booking-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      .hide-mobile { display: none; }
+      .demo-banner p { font-size: 11.5px; white-space: nowrap; }
+      .services-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.5rem; }
+      .hero-btns { 
+        flex-direction: column; 
+        align-items: center; 
+      }
+      .hero-btns .btn {
+        width: 100%;
+        max-width: 280px;
+      }
+      
+      /* Fix for mobile input fields */
+      .form-group[style*="display: flex"] {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Petals Background -->
+  <div class="petals-container"></div>
+
+  <!-- SECTION 1 - Top Demo Banner -->
+  <div class="demo-banner">
+    <p>✨ Demo Site by EasyWeb | <a href="https://myeasyweb.in" target="_blank"><span class="hide-mobile">Get your own website → </span>myeasyweb.in</a></p>
+  </div>
+
+  <!-- SECTION 2 - Navbar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">✂️ Glamour Studio</a>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#stylists">Stylists</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="#booking" class="nav-book-btn">Book Now</a>
+      <button class="mobile-menu-btn" onclick="toggleMenu()">≡</button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu">
+    <button class="close-mobile-menu" onclick="toggleMenu()">✕</button>
+    <a href="#home" onclick="toggleMenu()">Home</a>
+    <a href="#services" onclick="toggleMenu()">Services</a>
+    <a href="#about" onclick="toggleMenu()">About</a>
+    <a href="#stylists" onclick="toggleMenu()">Stylists</a>
+    <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+    <a href="#contact" onclick="toggleMenu()">Contact</a>
+  </div>
+
+  <!-- SECTION 3 - Hero -->
+  <section id="home" class="hero">
+    <div class="hero-content fade-up">
+      <div class="hero-badge">💅 Hyderabad's #1 Salon</div>
+      <h1>Transform Your <br><span class="pink-gradient-text">Beauty</span></h1>
+      <p>Experience luxury hair, skin and nail treatments by expert stylists. Your beauty journey starts here.</p>
+      <div class="hero-btns">
+        <a href="#booking" class="btn btn-primary">Book Appointment</a>
+        <a href="#services" class="btn btn-outline">View Services</a>
+      </div>
+    </div>
+    <i class="fa-solid fa-chevron-down scroll-arrow"></i>
+  </section>
+
+  <!-- SECTION 4 - Stats -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid fade-up stats-trigger">
+        <div class="stat-item">
+          <div class="stat-icon">💆</div>
+          <div class="stat-number" data-target="5000" data-suffix="+">0+</div>
+          <div class="stat-label">Happy Clients</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">✂️</div>
+          <div class="stat-number" data-target="20" data-suffix="+">0+</div>
+          <div class="stat-label">Expert Stylists</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-number" data-target="4.9" data-suffix="">0.0</div>
+          <div class="stat-label">Rating</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-number" data-target="8" data-suffix="+">0+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5 - Services -->
+  <section id="services" class="section-padding">
+    <div class="container">
+      <h2 class="fade-up">Our Premium Services</h2>
+      <div class="services-grid">
+        <div class="service-card fade-up">
+          <div class="service-icon">✂️</div>
+          <h3>Hair Styling</h3>
+          <p>Cut, color, and style by expert hair artists</p>
+          <div class="service-price">Starting ₹500</div>
+          <a href="#booking" class="btn btn-outline">Book Now</a>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-icon">💆</div>
+          <h3>Head Massage</h3>
+          <p>Relaxing traditional and modern massage techniques</p>
+          <div class="service-price">Starting ₹800</div>
+          <a href="#booking" class="btn btn-outline">Book Now</a>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-icon">💅</div>
+          <h3>Nail Art</h3>
+          <p>Creative nail designs with premium products</p>
+          <div class="service-price">Starting ₹400</div>
+          <a href="#booking" class="btn btn-outline">Book Now</a>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-icon">🧖</div>
+          <h3>Facial Treatment</h3>
+          <p>Deep cleansing and rejuvenating facials</p>
+          <div class="service-price">Starting ₹1,200</div>
+          <a href="#booking" class="btn btn-outline">Book Now</a>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-icon">👰</div>
+          <h3>Bridal Makeup</h3>
+          <p>Complete bridal packages for your special day</p>
+          <div class="service-price">Starting ₹8,000</div>
+          <a href="#booking" class="btn btn-outline">Book Now</a>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-icon">🧴</div>
+          <h3>Hair Spa</h3>
+          <p>Nourishing treatments for healthy lustrous hair</p>
+          <div class="service-price">Starting ₹1,500</div>
+          <a href="#booking" class="btn btn-outline">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6 - About -->
+  <section id="about" class="section-padding about-section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-content fade-up">
+          <span class="about-label">ABOUT US</span>
+          <h2>Where Art Meets Beauty</h2>
+          <p>Welcome to Glamour Studio, where we believe that everyone deserves to look and feel their absolute best. Our luxury salon provides a serene escape from the bustling city, offering bespoke beauty treatments tailored to your unique style.</p>
+          <p>With a team of passionate professionals and an unwavering commitment to excellence, we've established ourselves as Hyderabad's premier destination for hair, skin, and nail care. Experience the perfect blend of artistic vision and premium care.</p>
+          <a href="#contact" class="btn btn-primary" style="margin-top: 1rem;">Our Story</a>
+        </div>
+        <div class="feature-cards fade-up">
+          <div class="feature-card">
+            <div class="feature-icon">🌸</div>
+            <div class="feature-text">
+              <h4>Premium Products</h4>
+              <p>Only the finest international brands</p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">👩‍🎨</div>
+            <div class="feature-text">
+              <h4>Expert Artists</h4>
+              <p>Trained at top beauty academies</p>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">✨</div>
+            <div class="feature-text">
+              <h4>Hygienic Standards</h4>
+              <p>Sterilized tools for every client</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7 - Stylists -->
+  <section id="stylists" class="section-padding">
+    <div class="container">
+      <h2 class="fade-up">Meet Our Expert Stylists</h2>
+      <div class="stylists-grid">
+        <div class="stylist-card fade-up">
+          <div class="stylist-avatar">👩‍🦱</div>
+          <h3>Ananya Reddy</h3>
+          <div class="stylist-role">Senior Hair Stylist</div>
+          <div class="stylist-exp">10 Years Experience</div>
+          <div class="stylist-specialty">Specialty: Hair Coloring</div>
+        </div>
+        <div class="stylist-card fade-up">
+          <div class="stylist-avatar">👩‍🦰</div>
+          <h3>Priya Sharma</h3>
+          <div class="stylist-role">Makeup Artist</div>
+          <div class="stylist-exp">8 Years Experience</div>
+          <div class="stylist-specialty">Specialty: Bridal Makeup</div>
+        </div>
+        <div class="stylist-card fade-up">
+          <div class="stylist-avatar">👩‍🦳</div>
+          <h3>Kavitha Rao</h3>
+          <div class="stylist-role">Nail Art Expert</div>
+          <div class="stylist-exp">6 Years Experience</div>
+          <div class="stylist-specialty">Specialty: Nail Design</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8 - Pricing -->
+  <section class="section-padding pricing-section">
+    <div class="container">
+      <h2 class="fade-up">Choose Your Package</h2>
+      <div class="pricing-grid">
+        <!-- Basic -->
+        <div class="pricing-card fade-up">
+          <h3 class="pricing-title">BASIC</h3>
+          <div class="pricing-price">₹1,999</div>
+          <ul class="pricing-features">
+            <li><i class="fa-solid fa-check"></i> Haircut & Styling</li>
+            <li><i class="fa-solid fa-check"></i> Basic Facial</li>
+            <li><i class="fa-solid fa-check"></i> Nail Polish</li>
+            <li><i class="fa-solid fa-check"></i> Head Massage</li>
+            <li><i class="fa-solid fa-xmark"></i> Hair Color</li>
+            <li><i class="fa-solid fa-xmark"></i> Makeup</li>
+          </ul>
+          <a href="#booking" class="btn btn-outline">Book Now</a>
+        </div>
+        <!-- Premium -->
+        <div class="pricing-card popular fade-up">
+          <div class="popular-badge">Most Popular ✨</div>
+          <h3 class="pricing-title">PREMIUM</h3>
+          <div class="pricing-price">₹4,999</div>
+          <ul class="pricing-features">
+            <li><i class="fa-solid fa-check"></i> Everything in Basic</li>
+            <li><i class="fa-solid fa-check"></i> Hair Color/Highlights</li>
+            <li><i class="fa-solid fa-check"></i> Advanced Facial</li>
+            <li><i class="fa-solid fa-check"></i> Nail Art</li>
+            <li><i class="fa-solid fa-check"></i> Eyebrow Threading</li>
+            <li><i class="fa-solid fa-check"></i> Basic Makeup</li>
+          </ul>
+          <a href="#booking" class="btn btn-primary">Book Now</a>
+        </div>
+        <!-- Bridal -->
+        <div class="pricing-card fade-up">
+          <h3 class="pricing-title">BRIDAL</h3>
+          <div class="pricing-price">₹14,999</div>
+          <ul class="pricing-features">
+            <li><i class="fa-solid fa-check"></i> Everything in Premium</li>
+            <li><i class="fa-solid fa-check"></i> Bridal Makeup</li>
+            <li><i class="fa-solid fa-check"></i> Saree Draping</li>
+            <li><i class="fa-solid fa-check"></i> Hair Extensions</li>
+            <li><i class="fa-solid fa-check"></i> Full Body Waxing</li>
+            <li><i class="fa-solid fa-check"></i> Pre-bridal Package</li>
+          </ul>
+          <a href="#booking" class="btn btn-outline">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 9 - Gallery -->
+  <section id="gallery" class="section-padding">
+    <div class="container">
+      <h2 class="fade-up">Our Work Speaks</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item fade-up">
+          <div class="gallery-emoji">🎨</div>
+          <div class="gallery-text">100+ color transformations</div>
+          <div class="gallery-label">Hair Color</div>
+          <div class="gallery-overlay"><span>View Our Work ✨</span></div>
+        </div>
+        <div class="gallery-item fade-up">
+          <div class="gallery-emoji">👰</div>
+          <div class="gallery-text">200+ brides styled</div>
+          <div class="gallery-label">Bridal</div>
+          <div class="gallery-overlay"><span>View Our Work ✨</span></div>
+        </div>
+        <div class="gallery-item fade-up">
+          <div class="gallery-emoji">💅</div>
+          <div class="gallery-text">500+ nail designs done</div>
+          <div class="gallery-label">Nail Art</div>
+          <div class="gallery-overlay"><span>View Our Work ✨</span></div>
+        </div>
+        <div class="gallery-item fade-up">
+          <div class="gallery-emoji">🧖</div>
+          <div class="gallery-text">1000+ happy skin treatments</div>
+          <div class="gallery-label">Facial</div>
+          <div class="gallery-overlay"><span>View Our Work ✨</span></div>
+        </div>
+        <div class="gallery-item fade-up">
+          <div class="gallery-emoji">✂️</div>
+          <div class="gallery-text">300+ style transformations</div>
+          <div class="gallery-label">Hair Style</div>
+          <div class="gallery-overlay"><span>View Our Work ✨</span></div>
+        </div>
+        <div class="gallery-item fade-up">
+          <div class="gallery-emoji">💄</div>
+          <div class="gallery-text">150+ makeup looks created</div>
+          <div class="gallery-label">Makeup</div>
+          <div class="gallery-overlay"><span>View Our Work ✨</span></div>
+        </div>
+      </div>
+      <div class="fade-up" style="text-align: center; margin-top: 3rem;">
+        <a href="https://instagram.com/glamourstudio_hyd" target="_blank" class="btn btn-primary">
+          📸 Visit our Instagram for real client photos @glamourstudio_hyd
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 10 - Testimonials -->
+  <section class="section-padding testimonials-section">
+    <div class="container">
+      <h2 class="fade-up">Happy Clients</h2>
+      <div class="testimonials-grid fade-up" id="testimonialContainer">
+        <div class="testimonial-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial-text">"Best salon in Hyderabad! My bridal makeup was absolutely stunning. Highly recommend!"</p>
+          <div class="testimonial-author">— Sneha M., Jubilee Hills</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial-text">"Ananya is a hair wizard! My highlights look perfect. Will definitely come back!"</p>
+          <div class="testimonial-author">— Rahul K., Banjara Hills</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial-text">"The nail art here is incredible. So creative and long lasting. Love this place!"</p>
+          <div class="testimonial-author">— Divya S., Gachibowli</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 11 - Booking -->
+  <section id="booking" class="section-padding booking-section">
+    <div class="container">
+      <div class="booking-grid">
+        <div class="contact-info fade-up">
+          <h2 style="text-align: left; margin-bottom: 0;">Get in Touch</h2>
+          <div class="info-item">
+            <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="info-text">
+              <h4>Location</h4>
+              <p>45 Beauty Lane, Jubilee Hills,<br>Hyderabad - 500033</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+            <div class="info-text">
+              <h4>Phone</h4>
+              <p>+91 98765 43210</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="info-text">
+              <h4>Email</h4>
+              <p>hello@glamourstudio.com</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon"><i class="fa-regular fa-clock"></i></div>
+            <div class="info-text">
+              <h4>Working Hours</h4>
+              <p>Mon-Sat: 9AM - 9PM<br>Sun: 10AM - 7PM</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="booking-form fade-up">
+          <h3 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 1.5rem;">Book Appointment</h3>
+          <form onsubmit="event.preventDefault(); alert('Booking requested!');">
+            <div class="form-group">
+              <input type="text" class="form-control" placeholder="Full Name" required>
+            </div>
+            <div class="form-group">
+              <input type="email" class="form-control" placeholder="Email Address" required>
+            </div>
+            <div class="form-group">
+              <input type="tel" class="form-control" placeholder="Phone Number" required>
+            </div>
+            <div class="form-group">
+              <select class="form-control" required>
+                <option value="" disabled selected>Select Service</option>
+                <option value="hair">Hair Styling</option>
+                <option value="facial">Facial Treatment</option>
+                <option value="nail">Nail Art</option>
+                <option value="bridal">Bridal Makeup</option>
+                <option value="package">Special Package</option>
+              </select>
+            </div>
+            <div class="form-group" style="display: flex; gap: 1rem;">
+              <input type="date" class="form-control" required style="flex: 1;">
+              <select class="form-control" required style="flex: 1;">
+                <option value="" disabled selected>Select Time</option>
+                <option value="morning">Morning (9AM - 12PM)</option>
+                <option value="afternoon">Afternoon (12PM - 4PM)</option>
+                <option value="evening">Evening (4PM - 9PM)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <textarea class="form-control" placeholder="Special Requests (Optional)"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Book Appointment</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 12 - Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#" class="footer-logo">✂️ Glamour Studio</a>
+          <p class="footer-desc">Where Beauty Meets Perfection. Hyderabad's premium unisex salon offering luxury treatments.</p>
+          <div class="social-links">
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#stylists">Our Stylists</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul class="footer-links">
+            <li><a href="#services">Hair Styling</a></li>
+            <li><a href="#services">Bridal Makeup</a></li>
+            <li><a href="#services">Nail Art</a></li>
+            <li><a href="#services">Facial Treatments</a></li>
+          </ul>
+        </div>
+        <div class="footer-col" id="contact">
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li><i class="fa-solid fa-location-dot" style="margin-right: 8px; color: var(--primary);"></i> Jubilee Hills, Hyd</li>
+            <li><i class="fa-solid fa-phone" style="margin-right: 8px; color: var(--primary);"></i> +91 98765 43210</li>
+            <li><i class="fa-solid fa-envelope" style="margin-right: 8px; color: var(--primary);"></i> hello@glamourstudio.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Glamour Studio. Demo site proudly built by <a href="https://myeasyweb.in" target="_blank">EasyWeb | myeasyweb.in</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    function toggleMenu() {
+      document.querySelector('.mobile-menu').classList.toggle('active');
+    }
+
+    // Navbar Scroll Blur
+    window.addEventListener('scroll', () => {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Floating Petals
+    function createPetals() {
+      const container = document.querySelector('.petals-container');
+      const petalCount = 25;
+      for (let i = 0; i < petalCount; i++) {
+        const petal = document.createElement('div');
+        petal.classList.add('petal');
+        petal.style.left = `${Math.random() * 100}%`;
+        petal.style.width = `${Math.random() * 15 + 10}px`;
+        petal.style.height = `${Math.random() * 15 + 10}px`;
+        petal.style.animationDuration = `${Math.random() * 5 + 5}s`;
+        petal.style.animationDelay = `${Math.random() * 5}s`;
+        container.appendChild(petal);
+      }
+    }
+    createPetals();
+
+    // Stats Counter Animation
+    const stats = document.querySelectorAll('.stat-number');
+    let hasAnimated = false;
+
+    function animateStats() {
+      stats.forEach(stat => {
+        const target = parseFloat(stat.getAttribute('data-target'));
+        const isFloat = target % 1 !== 0;
+        const duration = 2000;
+        const increment = target / (duration / 16);
+        let current = 0;
+        
+        const updateStat = () => {
+          current += increment;
+          if (current < target) {
+            stat.innerText = (isFloat ? current.toFixed(1) : Math.ceil(current)) + (stat.getAttribute('data-suffix') || '');
+            requestAnimationFrame(updateStat);
+          } else {
+            stat.innerText = target + (stat.getAttribute('data-suffix') || '');
+          }
+        };
+        updateStat();
+      });
+    }
+
+    // Intersection Observer for Animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: "0px 0px -50px 0px"
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          
+          if (entry.target.classList.contains('stats-trigger') && !hasAnimated) {
+            hasAnimated = true;
+            animateStats();
+          }
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Testimonial Mobile Auto Carousel
+    const testimonialContainer = document.getElementById('testimonialContainer');
+    let scrollInterval;
+
+    function startCarousel() {
+      if (window.innerWidth <= 768) {
+        if (!scrollInterval) {
+          scrollInterval = setInterval(() => {
+            const cards = testimonialContainer.children;
+            if (cards.length === 0) return;
+            const cardWidth = cards[0].offsetWidth + 16;
+            
+            if (testimonialContainer.scrollLeft + testimonialContainer.clientWidth >= testimonialContainer.scrollWidth - 10) {
+              testimonialContainer.scrollTo({ left: 0, behavior: 'smooth' });
+            } else {
+              testimonialContainer.scrollBy({ left: cardWidth, behavior: 'smooth' });
+            }
+          }, 3000);
+        }
+      } else {
+        if (scrollInterval) {
+          clearInterval(scrollInterval);
+          scrollInterval = null;
+        }
+        testimonialContainer.scrollTo({ left: 0 });
+      }
+    }
+
+    window.addEventListener('resize', startCarousel);
+    startCarousel(); // Initial call
+  </script>
+</body>
+</html>
