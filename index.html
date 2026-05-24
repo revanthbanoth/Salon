@@ -1471,6 +1471,12 @@
   </footer>
 
   <script>
+    // Scroll to top on refresh
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+
     // Mobile Menu Toggle
     function toggleMenu() {
       document.querySelector('.mobile-menu').classList.toggle('active');
