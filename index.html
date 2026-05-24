@@ -424,6 +424,17 @@
     .service-icon {
       font-size: 4rem;
       margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: center;
+    }
+    
+    .service-icon img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      box-shadow: 0 5px 15px rgba(212, 160, 192, 0.2);
     }
     
     .service-card h3 {
@@ -544,6 +555,13 @@
       justify-content: center;
       margin: 0 auto 1.5rem;
       border: 2px solid var(--primary);
+    }
+    
+    .stylist-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
     }
     
     .stylist-card h3 {
@@ -671,18 +689,12 @@
       justify-content: center;
     }
     
-    .gallery-item:nth-child(1) { background: linear-gradient(45deg, #2a0845, #6441A5); }
-    .gallery-item:nth-child(2) { background: linear-gradient(45deg, #1f0515, #d4a0c0); }
-    .gallery-item:nth-child(3) { background: linear-gradient(45deg, #1a0a1a, #9b59b6); }
-    .gallery-item:nth-child(4) { background: linear-gradient(45deg, #2d1a2d, #ff9a9e); }
-    .gallery-item:nth-child(5) { background: linear-gradient(45deg, #0d0d0d, #a18cd1); }
-    .gallery-item:nth-child(6) { background: linear-gradient(45deg, #1a1a1a, #c8a951); }
-
-    .gallery-emoji {
-      font-size: 4rem;
-      margin-bottom: 1rem;
-      z-index: 2;
-    }
+    .gallery-item:nth-child(1) { background: url('assets/images/hair_styling.jpg') center/cover; }
+    .gallery-item:nth-child(2) { background: url('assets/images/bridal_makeup.jpg') center/cover; }
+    .gallery-item:nth-child(3) { background: url('assets/images/nail_art.jpg') center/cover; }
+    .gallery-item:nth-child(4) { background: url('assets/images/facial_treatment.jpg') center/cover; }
+    .gallery-item:nth-child(5) { background: url('assets/images/hair_spa.jpg') center/cover; }
+    .gallery-item:nth-child(6) { background: url('assets/images/head_massage.jpg') center/cover; }
 
     .gallery-text {
       font-size: 1rem;
@@ -1102,42 +1114,42 @@
       <h2 class="fade-up">Our Premium Services</h2>
       <div class="services-grid">
         <div class="service-card fade-up">
-          <div class="service-icon">✂️</div>
+          <div class="service-icon"><img src="assets/images/hair_styling.jpg" alt="Hair Styling"></div>
           <h3>Hair Styling</h3>
           <p>Cut, color, and style by expert hair artists</p>
           <div class="service-price">Starting ₹500</div>
           <a href="#booking" class="btn btn-outline">Book Now</a>
         </div>
         <div class="service-card fade-up">
-          <div class="service-icon">💆</div>
+          <div class="service-icon"><img src="assets/images/head_massage.jpg" alt="Head Massage"></div>
           <h3>Head Massage</h3>
           <p>Relaxing traditional and modern massage techniques</p>
           <div class="service-price">Starting ₹800</div>
           <a href="#booking" class="btn btn-outline">Book Now</a>
         </div>
         <div class="service-card fade-up">
-          <div class="service-icon">💅</div>
+          <div class="service-icon"><img src="assets/images/nail_art.jpg" alt="Nail Art"></div>
           <h3>Nail Art</h3>
           <p>Creative nail designs with premium products</p>
           <div class="service-price">Starting ₹400</div>
           <a href="#booking" class="btn btn-outline">Book Now</a>
         </div>
         <div class="service-card fade-up">
-          <div class="service-icon">🧖</div>
+          <div class="service-icon"><img src="assets/images/facial_treatment.jpg" alt="Facial Treatment"></div>
           <h3>Facial Treatment</h3>
           <p>Deep cleansing and rejuvenating facials</p>
           <div class="service-price">Starting ₹1,200</div>
           <a href="#booking" class="btn btn-outline">Book Now</a>
         </div>
         <div class="service-card fade-up">
-          <div class="service-icon">👰</div>
+          <div class="service-icon"><img src="assets/images/bridal_makeup.jpg" alt="Bridal Makeup"></div>
           <h3>Bridal Makeup</h3>
           <p>Complete bridal packages for your special day</p>
           <div class="service-price">Starting ₹8,000</div>
           <a href="#booking" class="btn btn-outline">Book Now</a>
         </div>
         <div class="service-card fade-up">
-          <div class="service-icon">🧴</div>
+          <div class="service-icon"><img src="assets/images/hair_spa.jpg" alt="Hair Spa"></div>
           <h3>Hair Spa</h3>
           <p>Nourishing treatments for healthy lustrous hair</p>
           <div class="service-price">Starting ₹1,500</div>
@@ -1191,21 +1203,21 @@
       <h2 class="fade-up">Meet Our Expert Stylists</h2>
       <div class="stylists-grid">
         <div class="stylist-card fade-up">
-          <div class="stylist-avatar">👩‍🦱</div>
+          <div class="stylist-avatar"><img src="assets/images/stylist_1.jpg" alt="Ananya Reddy"></div>
           <h3>Ananya Reddy</h3>
           <div class="stylist-role">Senior Hair Stylist</div>
           <div class="stylist-exp">10 Years Experience</div>
           <div class="stylist-specialty">Specialty: Hair Coloring</div>
         </div>
         <div class="stylist-card fade-up">
-          <div class="stylist-avatar">👩‍🦰</div>
+          <div class="stylist-avatar"><img src="assets/images/stylist_2.jpg" alt="Priya Sharma"></div>
           <h3>Priya Sharma</h3>
           <div class="stylist-role">Makeup Artist</div>
           <div class="stylist-exp">8 Years Experience</div>
           <div class="stylist-specialty">Specialty: Bridal Makeup</div>
         </div>
         <div class="stylist-card fade-up">
-          <div class="stylist-avatar">👩‍🦳</div>
+          <div class="stylist-avatar"><img src="assets/images/stylist_3.jpg" alt="Kavitha Rao"></div>
           <h3>Kavitha Rao</h3>
           <div class="stylist-role">Nail Art Expert</div>
           <div class="stylist-exp">6 Years Experience</div>
@@ -1273,37 +1285,31 @@
       <h2 class="fade-up">Our Work Speaks</h2>
       <div class="gallery-grid">
         <div class="gallery-item fade-up">
-          <div class="gallery-emoji">🎨</div>
           <div class="gallery-text">100+ color transformations</div>
           <div class="gallery-label">Hair Color</div>
           <div class="gallery-overlay"><span>View Our Work ✨</span></div>
         </div>
         <div class="gallery-item fade-up">
-          <div class="gallery-emoji">👰</div>
           <div class="gallery-text">200+ brides styled</div>
           <div class="gallery-label">Bridal</div>
           <div class="gallery-overlay"><span>View Our Work ✨</span></div>
         </div>
         <div class="gallery-item fade-up">
-          <div class="gallery-emoji">💅</div>
           <div class="gallery-text">500+ nail designs done</div>
           <div class="gallery-label">Nail Art</div>
           <div class="gallery-overlay"><span>View Our Work ✨</span></div>
         </div>
         <div class="gallery-item fade-up">
-          <div class="gallery-emoji">🧖</div>
           <div class="gallery-text">1000+ happy skin treatments</div>
           <div class="gallery-label">Facial</div>
           <div class="gallery-overlay"><span>View Our Work ✨</span></div>
         </div>
         <div class="gallery-item fade-up">
-          <div class="gallery-emoji">✂️</div>
           <div class="gallery-text">300+ style transformations</div>
           <div class="gallery-label">Hair Style</div>
           <div class="gallery-overlay"><span>View Our Work ✨</span></div>
         </div>
         <div class="gallery-item fade-up">
-          <div class="gallery-emoji">💄</div>
           <div class="gallery-text">150+ makeup looks created</div>
           <div class="gallery-label">Makeup</div>
           <div class="gallery-overlay"><span>View Our Work ✨</span></div>
